@@ -1,0 +1,153 @@
+{
+  "tipopieza": [
+    {
+      "id": "1",
+      "Nombre_Tipo": "Brazo",
+      "Unidades_Por_Maniqui": 2,
+      "Color": "Blanco"
+    },
+    {
+      "id": "2",
+      "Nombre_Tipo": "Torso",
+      "Unidades_Por_Maniqui": 1,
+      "Color": "Blanco"
+    },
+    {
+      "id": "3",
+      "Nombre_Tipo": "Pierna",
+      "Unidades_Por_Maniqui": 2,
+      "Color": "Blanco"
+    },
+    {
+      "id": "4",
+      "Nombre_Tipo": "Cabeza",
+      "Unidades_Por_Maniqui": 1,
+      "Color": "Blanco"
+    }
+  ],
+  "pieza": [
+    {
+      "TipoID": 1,
+      "Stock_Disponible": 2,
+      "Numero_Serie": "Serie x8",
+      "Material": "Madera",
+      "Color": "Negro",
+      "Lado": "Izquierdo",
+      "Fecha_Fabricacion": "2026-05-30",
+      "Talle": "M",
+      "id": "zdu2AyS6tN8"
+    },
+    {
+      "TipoID": 2,
+      "Stock_Disponible": 9,
+      "Numero_Serie": "serie x",
+      "Material": "madera",
+      "Color": "blanco",
+      "Lado": "Centro",
+      "Fecha_Fabricacion": "2026-05-31",
+      "Talle": "L",
+      "id": "CyO3W8gDWBA"
+    },
+    {
+      "TipoID": 4,
+      "Stock_Disponible": 8,
+      "Numero_Serie": "Serie x10",
+      "Material": "Plastico",
+      "Color": "Negro",
+      "Lado": "Centro",
+      "Fecha_Fabricacion": "2026-05-31",
+      "Talle": "L",
+      "id": "x_kAUrN_LDg"
+    },
+    {
+      "TipoID": 3,
+      "Stock_Disponible": 3,
+      "Numero_Serie": "serie 12",
+      "Material": "madera",
+      "Color": "Blanco",
+      "Lado": "Centro",
+      "Fecha_Fabricacion": "2026-05-31",
+      "Talle": "M",
+      "id": "dCBcd1jP9aU"
+    },
+    {
+      "TipoID": 1,
+      "Stock_Disponible": 44,
+      "Numero_Serie": "serie 10",
+      "Material": "platico",
+      "Color": "blanco",
+      "Lado": "Centro",
+      "Fecha_Fabricacion": "2026-05-31",
+      "Talle": "M",
+      "id": "ARJvJZBzsT4"
+    }
+  ],
+  "maniqui": [
+    {
+      "id": "1",
+      "Estado_De_Produccion": "Terminado",
+      "Estado_De_Production": "Terminado"
+    },
+    {
+      "id": "2",
+      "Estado_De_Produccion": "Terminado"
+    },
+    {
+      "id": "7DIMmTanDWw",
+      "Estado_De_Produccion": "En Proceso"
+    }
+  ],
+  "inventario": [
+    {
+      "id": "1",
+      "PiezaID": 101,
+      "Cantidad_Actual": 15,
+      "Ubicacion": "Depósito A"
+    },
+    {
+      "id": "2",
+      "PiezaID": 102,
+      "Cantidad_Actual": 8,
+      "Ubicacion": "Depósito A"
+    }
+  ],
+  "ensamblaje": [
+    {
+      "id": "1",
+      "PiezaID": 101,
+      "ManiquilD": 1,
+      "Cantidad_Usada": 1
+    },
+    {
+      "id": "2",
+      "PiezaID": 102,
+      "ManiquilD": 1,
+      "Cantidad_Usada": 1
+    },
+    {
+      "ManiquilD": "1",
+      "PiezaID": "zdu2AyS6tN8",
+      "Cantidad_Usada": 2,
+      "id": "sL713hh5cMM"
+    },
+    {
+      "ManiquilD": "1",
+      "PiezaID": "CyO3W8gDWBA",
+      "Cantidad_Usada": 1,
+      "id": "zC8mYoXayQo"
+    },
+    {
+      "ManiquilD": "1",
+      "PiezaID": "x_kAUrN_LDg",
+      "Cantidad_Usada": 1,
+      "id": "HPGuPZJje5s"
+    },
+    {
+      "ManiquilD": "1",
+      "PiezaID": "dCBcd1jP9aU",
+      "Cantidad_Usada": 2,
+      "id": "62LzyVKvZwI"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
