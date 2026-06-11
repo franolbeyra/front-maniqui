@@ -5,7 +5,7 @@ export default function GestionManiquies() {
   
 
   const cargarManiquies = () => {
-    fetch('http://localhost:3001/maniqui')
+    fetch('http://localhost:3000/maniqui')
       .then(res => res.json())
       .then(data => setManiquies(data))
   };
@@ -14,47 +14,60 @@ export default function GestionManiquies() {
     cargarManiquies();
   }, []);
 
-  const registrarManiqui = (e) => {
+ const registrarManiqui = (e) => {
     e.preventDefault();
 
-    // 1. Calcular el ID numérico buscando el máximo real
-    const maxId = maniquies.reduce((max, m) => {
-      const idNumerico = parseInt(m.id);
-      return !isNaN(idNumerico) && idNumerico > max ? idNumerico : max;
-    }, 0);
-
-    const nuevoId = String(maxId + 1); 
-
+    // 📦 Enviamos solo el estado. MySQL se encarga de asignarle el ID autoincremental
     const nuevoManiqui = {
-      id: nuevoId, 
-      Estado_De_Produccion: "En Proceso"
+      estado: "En Proceso" 
     };
 
-    fetch('http://localhost:3001/maniqui', {
+    fetch('http://localhost:3000/maniqui', {
       method: 'POST',
       headers: { 
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify(nuevoManiqui)
     })
-    .then(res => res.json())
-    .then((data) => {
-      if (isNaN(data.id)) {
-        console.warn("json-server ignoró el ID, forzando reescritura...");
-        return fetch(`http://localhost:3001/maniqui/${data.id}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id: nuevoId })
-        }).then(() => nuevoId);
+    .then(res => {
+      if (!res.ok) {
+        throw new Error("Error en el servidor al crear maniquí");
       }
-      return data.id;
+      return res.json();
     })
-    .then((idFinal) => {
-      alert(`🎉 Orden de Trabajo Creada: Maniquí #${idFinal} registrado "En Proceso".`);
-      cargarManiquies(); 
+    .then((data) => {
+      // Usamos el ID real que nos devuelve MySQL (data.id)
+      alert(`🎉 Orden de Trabajo Creada: Maniquí #${data.id} registrado "${data.estado}".`);
+      cargarManiquies(); // Recarga la lista para que aparezca en el Chasis en Cinta
     })
-    .catch(err => console.error("Error al crear maniquí:", err));
+    .catch(err => {
+      console.error("Error al crear maniquí:", err);
+      alert("No se pudo iniciar el nuevo maniquí. Revisá la consola del backend.");
+    });
+  };
+
+  const eliminarManiqui = (id) => {
+    if (!window.confirm(`¿Estás seguro de que querés eliminar el Maniquí #${id}?`)) return;
+
+    fetch(`http://localhost:3000/maniqui/${id}`, {
+      method: 'DELETE'
+    })
+    .then(async (res) => {
+      const data = await res.json();
+      if (!res.ok) {
+        // Captura el mensaje exacto de error que manda Express desde la transacción
+        throw new Error(data.error || "No se pudo eliminar el maniquí");
+      }
+      return data;
+    })
+    .then(() => {
+      cargarManiquies(); // Recarga la lista automáticamente
+    })
+    .catch(err => {
+      console.error("Error al eliminar:", err);
+      // Muestra dinámicamente el motivo real del rechazo operativo
+      alert(`⚠️ Operación Rechazada:\n\n${err.message}`);
+    });
   };
 
   return (
@@ -72,13 +85,47 @@ export default function GestionManiquies() {
 
       {/* Tabla o lista simple para ver los maniquíes actuales */}
       <h3 style={{ fontSize: '16px', color: '#475569', marginBottom: '12px' }}>📋 Listado de Chasis en Cinta</h3>
+      {/* Reemplazá tu <ul> actual por este adaptado a la respuesta del backend */}
       <ul>
         {maniquies.map(m => (
-          <li key={m.id} style={{ marginBottom: '6px', fontSize: '14px' }}>
-            <strong>Maniquí #{m.id}</strong> - 
-            <span style={{ color: m.Estado_De_Produccion === 'Terminado' ? '#16a34a' : '#ea580c', fontWeight: 'bold', marginLeft: '5px' }}>
-              {m.Estado_De_Produccion}
-            </span>
+          <li 
+            key={m.id} 
+            style={{ 
+              marginBottom: '8px', 
+              fontSize: '14px', 
+              listStyleType: 'none', 
+              padding: '8px 12px', 
+              backgroundColor: '#f1f5f9', 
+              borderRadius: '4px',
+              display: 'flex',            // 💡 Alinea el texto y el botón en la misma línea
+              justifyContent: 'space-between', // 💡 Tira el texto a la izquierda y el botón a la derecha
+              alignItems: 'center' 
+            }}
+          >
+            {/* Contenedor para el texto del maniquí */}
+            <div>
+              <strong>Maniquí #{m.id}</strong> - 
+              <span style={{ color: m.estado === 'Terminado' ? '#16a34a' : '#ea580c', fontWeight: 'bold', marginLeft: '5px' }}>
+                {m.estado || 'En Proceso'}
+              </span>
+            </div>
+
+            {/* Botón de eliminar bien posicionado */}
+            <button 
+              onClick={() => eliminarManiqui(m.id)}
+              style={{ 
+                padding: '4px 8px', 
+                backgroundColor: '#ef4444', 
+                color: 'white', 
+                border: 'none', 
+                borderRadius: '4px', 
+                cursor: 'pointer', 
+                fontWeight: 'bold', 
+                fontSize: '12px' 
+              }}
+            >
+              🗑️ Eliminar
+            </button>
           </li>
         ))}
       </ul>
