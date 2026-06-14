@@ -84,7 +84,7 @@ export default function GestionManiquies() {
       </form>
 
       {/* Tabla o lista simple para ver los maniquíes actuales */}
-      <h3 style={{ fontSize: '16px', color: '#475569', marginBottom: '12px' }}>📋 Listado de Chasis en Cinta</h3>
+      <h3 style={{ fontSize: '16px', color: '#475569', marginBottom: '12px' }}>📋 Listado de Maniquies en Cinta</h3>
       {/* Reemplazá tu <ul> actual por este adaptado a la respuesta del backend */}
       <ul>
         {maniquies.map(m => (

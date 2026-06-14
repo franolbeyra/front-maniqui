@@ -194,7 +194,7 @@ export default function GestionPiezas() {
         <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
           <div style={{ display: 'grid', gap: '5px' }}>
             <label style={{ fontSize: '13px', fontWeight: 'bold', color: '#64748b' }}>Stock Inicial:</label>
-            <input type="number" value={stock} onChange={(e) => setStock(e.target.value)} style={{ padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e1', width: '90px' }} />
+            <input type="number" min="1" max="999" value={stock} onChange={(e) => setStock(e.target.value)} style={{ padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e1', width: '90px' }} />
           </div>
 
           <div style={{ display: 'grid', gap: '5px' }}>
